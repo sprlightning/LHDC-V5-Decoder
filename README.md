@@ -108,32 +108,30 @@ needed when wiring the decoder into a Bluedroid A2DP sink.
 
 ---
 
-## The bundled ESP-IDF fork (`esp-idf-v6.1-codecs/`)
+## ESP-IDF with the decoder pre-wired (`esp-idf-bt-multiple-codecs`)
 
 If you would rather have a tree that already works than integrate the decoder
-yourself, `esp-idf-v6.1-codecs/` is a **complete, self-contained snapshot of
-ESP-IDF v6.1** with this decoder (and an AAC-LC decoder) already wired into
-Bluedroid's A2DP sink path, plus the worked sink application under
-`examples/bluetooth/bluedroid/classic_bt/`.
-
-Every submodule Espressif normally pulls in (BT controller blobs, PHY, WiFi,
-mbedTLS, NimBLE, …) is vendored as ordinary files, so there is **no submodule
-step** — a plain clone builds:
+yourself, the ESP-IDF fork with this decoder (and an AAC-LC decoder) wired into
+Bluedroid's A2DP sink path lives in a **separate repository** (it is far too
+large to bundle here) on the `a2dp-codecs/v6.1.0` branch:
 
 ```
-cd esp-idf-v6.1-codecs
+git clone -b a2dp-codecs/v6.1.0 --recursive \
+    https://github.com/sprlightning/esp-idf-bt-multiple-codecs.git
+cd esp-idf-bt-multiple-codecs
 . ./export.sh          # export.ps1 on Windows
 idf.py set-target esp32
 idf.py build
 ```
 
-See `esp-idf-v6.1-codecs/README-FORK.md` for exactly what differs from stock
-v6.1. Note this makes the repository large (~110 MB fetched); if you only want
-the decoder, `decoder/` is self-contained and you can ignore that folder
-entirely, or use a partial clone:
+That branch is based on stock ESP-IDF `release/v6.1` with the codec work
+applied; the worked sink application is under
+`examples/bluetooth/bluedroid/classic_bt/`. If you only want the decoder,
+`decoder/` is self-contained and you can ignore the ESP-IDF side entirely, or
+use a partial clone of this repository:
 
 ```
-git clone --filter=blob:none --sparse https://github.com/WillyBilly06/LHDC-V5-Decoder.git
+git clone --filter=blob:none --sparse https://github.com/sprlightning/LHDC-V5-Decoder.git
 cd LHDC-V5-Decoder && git sparse-checkout set decoder a2dp_integration docs test
 ```
 
